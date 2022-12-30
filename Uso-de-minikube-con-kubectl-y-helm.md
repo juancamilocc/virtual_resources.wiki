@@ -142,9 +142,9 @@ kubectl get pods -n mongodb
 #mongodb-68c5cf6564-gws79   1/1     Running   0          62s
 ```
 
-Por ultimo podemos entrar al dashboard de nuestro cluster de kubernetes y ver de forma mas didactica nuestros recursos.
+Por último podemos entrar al dashboard de nuestro cluster de kubernetes y ver de forma mas didactica nuestros recursos.
 
-Para ellos ejecutamos.
+Para ello ejecutamos.
 
 ```bash
 minikube dashboard
