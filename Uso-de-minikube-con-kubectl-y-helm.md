@@ -164,7 +164,7 @@ Debe mostrar un mensaje como el siguiente.
 
 Alli nos indica la dirección sobre la que se esta corriendo el dashboard, ingresamos a nuestro navegador
 
-FOTO NAVEGADOR DASHBOARD KUBERNETES
+ya la pongo FOTO NAVEGADOR DASHBOARD KUBERNETES
 
 En caso de tener una maquina virtual sobre una nube como Azure o AWS, es necesario realizar un tunel ssh para traer dicho puerto y poder visualizar el dashobard.
 
