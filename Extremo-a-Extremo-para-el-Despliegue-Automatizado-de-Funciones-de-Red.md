@@ -21,19 +21,19 @@ A partir de la descripción del escenario general, se realiza el proceso paso a 
 
 Como primer paso es necesario logearse, una vez dentro del tenant de OpenStack, dirigirse a la parte izquierda en la opción **Instancias** y posteriormente a **Lanzar instancia**
 
-![Proceso de creación de VM](../uploads/Creacion_VM.png)
+![Proceso de creación de VM](images/Creacion_VM.png)
 
 Allí se le da las caracteristicas a la VM, inicialmente en **Detalles** se le asigna el nombre a modo de ejemplo "uq-training-colorado-bastion" con una descripción opcional, en **Origen** se elige la versión del sistema operartivo, en este caso <u>ubuntu server 20.04 focal.</u>
 
-![Selección de sistema operativo](../uploads/origen.png)
+![Selección de sistema operativo](images/origen.png)
 
 Paso seguido en **Sabor** se le asigna los recursos <u>m2.small</u> que consta de 1 VCPU, 2 GB de RAM y 20 GB de disco.
 
-![Asignación de recursos](../uploads/Sabor.png)
+![Asignación de recursos](images/Sabor.png)
 
 En **Redes** se selecciona la opción de <u>internal-qts.</u>
 
-![Selección de red](../uploads/redes.png)
+![Selección de red](images/redes.png)
 
 Por último en la opción de **Configuración** se le indica la contraseña para tener acceso a la VM por medio de **ssh** y que esta nunca expire. 
 
@@ -47,7 +47,7 @@ Para finalizar la creación de la VM hacemos clic en la opción **Ejecutar Insta
 
 Una vez la VM este creada, se le debe asignar una ip flotante con el proposito de darle visibilidad al host de los recursos del Bastion por medio del protocolo ssh. En la sección **actions** se selecciona la opción de **asignar ip flotante.**
 
-![Asignacion de ip flotante](../uploads/ip_flotante.png)
+![Asignacion de ip flotante](images/ip_flotante.png)
 
 Ya con la ip flotante asignada, se abre un terminal y se accede a la VM Bastión por medio de ssh.
 
@@ -216,9 +216,9 @@ Seguido esto, ingresar al navegador web por medio de: http://localhost:9091
 
 Dentro de la interfaz de prometheus, hacer clic en **Status** seguido de **Targets** y comprobar que la VM Bastión este en modo UP.
 
-![Status - Targets](../uploads/target.png)
+![Status - Targets](images/target.png)
 
-![Targets UP](../uploads/Bastion_up.png)
+![Targets UP](images/Bastion_up.png)
 
 Por último se corre grafana, para ello se sigue el siguiente comando ejecutando el contenedor.
 
@@ -236,20 +236,20 @@ ssh ubuntu@<IP_FLOTANTE_BASTION> -L 3001:<IP_VM_PROMETHEUS_GRAFANA>:3000
 
 Despues de ello, se accede al navegador web utilizando http://localhost:3001
 
-![Interfaz grafana](../uploads/grafana.png)
+![Interfaz grafana](images/grafana.png)
 
 **NOTA:** Las credenciales por defecto son admin tanto para el usuario como la contraseña, una vez ingresadas las credenciales le pedirá cambiar la contraseña, asigne la contraseña de su preferencia.
 
 Una vez dentro de la interfaz, diríjase a la opción de **configuración** y después a **Data sources**, allí deberá seleccionar el servicio de prometheus el cual se esta ejecutando sobre el puerto 9090 y posteriormente hacer clic en **save and test**.
 
-![Data soruces](../uploads/datasource.png)
+![Data soruces](images/datasource.png)
 
 Como paso final se le debe asignar un dashboard a grafana, para ello nos dirigimos a la sección de **Import** allí se le asigna el ID 1860.
 
-![Import dashboard grafana](../uploads/import.png)
+![Import dashboard grafana](images/import.png)
 
 Para mas información sobre dashboards en grafana consultar el siguiente [enlace](https://grafana.com/grafana/dashboards/1860-node-exporter-full/).
 
 Y finalmente se pueden observar las métricas de consumo en tiempo real de la VM Bastión.
 
-![Metricas en tiempo real con grafana](../uploads/grafana_final.png)
+![Metricas en tiempo real con grafana](images/grafana_final.png)
