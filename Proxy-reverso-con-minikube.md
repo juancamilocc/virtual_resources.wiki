@@ -2,7 +2,7 @@
 
 El escenario general se muestra a continuación.
 
-![Escenario general](../uploads/nginx_reverse.png)
+![Escenario general](images/nginx_reverse.png)
 
 Se tiene un dev-machine el cual vamos a comunicar por medio de un proxy reverso con el host-minikube para hacer uso de sus servicios del cluster de kubernetes.
 
