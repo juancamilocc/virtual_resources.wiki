@@ -162,9 +162,9 @@ Debe mostrar un mensaje como el siguiente.
 👉  http://127.0.0.1:32809/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 ```
 
-Alli nos indica la dirección sobre la que se esta corriendo el dashboard, ingresamos a nuestro navegador
+Allí nos indica la dirección sobre la que se esta corriendo el dashboard, ingresamos a nuestro navegador.
 
-ya la pongo FOTO NAVEGADOR DASHBOARD KUBERNETES
+![Dashboard minikube](useful-tools/images/dashboard-kubernetes.png)
 
 En caso de tener una maquina virtual sobre una nube como Azure o AWS, es necesario realizar un tunel ssh para traer dicho puerto y poder visualizar el dashobard.
 
