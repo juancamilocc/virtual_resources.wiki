@@ -5,7 +5,7 @@ En esta práctica obtendrá una breve introducción a la creación de maquinas v
 A continuación, se muestra el escenario general.
 
 ---
-![Escenario general de la practica](../uploads/esc-gen.png)
+![Escenario general de la practica](useful-tools/images/esc-gen.png)
 
 * **Node-exporter:** Utilizado para generar métricas de consumo en tiempo real de los recursos virtuales de la VM Bastión.
   
