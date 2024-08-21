@@ -4,7 +4,7 @@ On this page you will find documentation in that explain step by step setup and 
 
 ## DevOps guides
 
-1. **[CI/CD Cycle Using Jenkins and ArgoCD in a Kubernetes Environment](configuration-cycle-cicd.md#cicd-cycle-using-jenkins-and-argocd-in-a-kubernetes-environment)**
+1. **[CI/CD Cycle Using Jenkins and ArgoCD in a Kubernetes Environment](https://github.com/juancamilocc/virtual_resources/wiki/configuration-cycle-cicd)**
 
 ## Others guides
 
