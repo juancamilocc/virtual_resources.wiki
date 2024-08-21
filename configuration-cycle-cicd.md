@@ -4,7 +4,7 @@ In this guide, you will learn how to deploy Jenkins and ArgoCD to establish a CI
 
 Below, you can see the general architecture.
 
-![General schema](/useful-tools/images/cicd-cycle/general-schema.png)
+![General schema](useful-tools/images/cicd-cycle/general-schema.png)
 
 As shown in the previous diagram, we will deploy the tools in the first cluster, setting up and ensuring communication with the other cluster. This setup allows us to use Jenkins for building and pushing, while ArgoCD handles the deployment, for the applications across both clusters.
 
