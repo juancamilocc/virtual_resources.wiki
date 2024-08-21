@@ -8,7 +8,7 @@ Below, you can see the general architecture.
 
 As shown in the previous diagram, we will deploy the tools in the first cluster, setting up and ensuring communication with the other cluster. This setup allows us to use Jenkins for building and pushing, while ArgoCD handles the deployment, for the applications across both clusters.
 
-**NOTE:** This guide assumes that the user already has the kubectl tool installed on their local machine. If you have any doubts about how to install it, go [here](use-minikube-kubectl-helm.md#instalación-de-kubectl).
+**NOTE:** This guide assumes that the user already has the kubectl tool installed on their local machine. If you have any doubts about how to install it, go [here](https://github.com/juancamilocc/virtual_resources/wiki/use-minikube-kubectl-helm#instalaci%C3%B3n-de-kubectl).
 
 ## Jenkins configuration
 
@@ -561,4 +561,4 @@ Now, you can acces to your ArgoCD dashboard.
 
 ## Conclusions
 
-Now, you know how to deploy a Jenkins and ArgoCD server in a multi-node Kubernetes environment for a basic CI/CD cycle. In the next guide [**Deploying our first applications in Kubernetes with a CI/CD cycle using Jenkins and ArgoCD**](deploy-first-app-cicd-cycle.md#deploying-our-first-applications-in-kubernetes-with-a-cicd-cycle-using-jenkins-and-argocd), we will implment our first application.
+Now, you know how to deploy a Jenkins and ArgoCD server in a multi-node Kubernetes environment for a basic CI/CD cycle. In the next guide [**Deploying our first applications in Kubernetes with a CI/CD cycle using Jenkins and ArgoCD**](https://github.com/juancamilocc/virtual_resources/wiki/deploy-first-app-cicd-cycle#deploying-our-first-applications-in-kubernetes-with-a-cicd-cycle-using-jenkins-and-argocd), we will implment our first application.
