@@ -1,4 +1,4 @@
-# Uso de Minikube con Kubectl y Helm
+# Use of Minikube with Kubectl and Helm
 
 Esto se ejecutó sobre una maquina con las  siguientes caracterisiticas.
 
@@ -78,13 +78,6 @@ sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://pack
 echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 sudo apt-get update
 sudo apt-get install -y kubectl
-```
-
-Para verificar funcionamiento deberia mostrar lo siguiente.
-
-```bash
-#Kubernetes control plane is running at https://192.168.49.2:8443
-#CoreDNS is running at https://192.168.49.2:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 ```
 
 ## Instalación de Helm

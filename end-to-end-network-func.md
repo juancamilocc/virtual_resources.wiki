@@ -1,4 +1,4 @@
-# **Extremo a Extremo para el Despliegue Automatizado de Funciones de Red**
+# End-to-End for Automated Deployment of Network Functions
 
 En esta práctica obtendrá una breve introducción a la creación de maquinas virtuales (VM) y consumo de servicios sobre el tenant de OpenStack de la nube nativa de ID:Tolu. Se crean dos VM, la primera llamada Bastión que contiene Node.Agent y tiene como función principal saltar entre los recursos, mientras que la segunda VM contiene los servicios de Prometheus y Grafana.
 

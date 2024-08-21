@@ -1,4 +1,4 @@
-# Proxy reverso con minikube
+# Reverse Proxy with Minikube
 
 El escenario general se muestra a continuación.
 
