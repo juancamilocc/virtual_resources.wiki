@@ -291,7 +291,7 @@ kubectl -n jenkins port-forward svc/jenkins-service 8080:8080
 
 In this guide, we will use port forwarding. If you have assigned an Ingress with a URL address, simply go to it, and it will display the following interface.
 
-![Initial interface Jenkins](/useful-tools/images/cicd-cycle/innitial-interfaz-jenkins.png)
+![Initial interface Jenkins](useful-tools/images/cicd-cycle/innitial-interfaz-jenkins.png)
 
 To obtain the initial password, we do the following:
 
@@ -305,11 +305,11 @@ The password we need is `8798a60557744a6dbe2b49f3cbae1d75`. Click on `Suggested 
 
 Once you are in the Jenkins dashboard, navigate to `Manage Jenkins > Manage Nodes > Main > Configure`. In the Number of Executors option, set the value to `0`. This means that no processes will execute on our Jenkins server, and instead, the processes will run in ephemeral pods.
 
-![Number nodes](/useful-tools/images/cicd-cycle/number-nodes.png)
+![Number nodes](useful-tools/images/cicd-cycle/number-nodes.png)
 
 Return to `Manage Jenkins`. In the Manage Plugins option, under the `Available Plugins` section, search for Kubernetes and install it.
 
-![Kubernetes plugin](/useful-tools/images/cicd-cycle/kubernetes-plugin.png)
+![Kubernetes plugin](useful-tools/images/cicd-cycle/kubernetes-plugin.png)
 
 Now, we will set up the Kubernetes nodes that Jenkins will have access to in a multi-node Kubernetes environment. We will have two clusters: the first will contain the DevOps tools, Jenkins and ArgoCD, and will be treated as a staging environment, while the second cluster will serve as the production environment. We will manage everything from the first cluster, simulating a typical scenario.
 
@@ -317,11 +317,11 @@ First, let's set up the staging environment.
 
 Go back to `Manage Jenkins`. In the Clouds section, click on `New Cloud`, select Kubernetes, and provide a name.
 
-![Creation cloud](/useful-tools/images/cicd-cycle/creation-cloud.png)
+![Creation cloud](useful-tools/images/cicd-cycle/creation-cloud.png)
 
 Fill in the required fields. Jenkins will detect the settings automatically; we just need to specify the `namespace` and then verify by clicking on `Test Connection`. You should see a message similar to this.
 
-![Test connection cloud](/useful-tools/images/cicd-cycle/test-connection.png)
+![Test connection cloud](useful-tools/images/cicd-cycle/test-connection.png)
 
 Now, for the other cluster node, go to the cluster and obtain the IP address.
 
@@ -391,17 +391,17 @@ Now, we need to go to the main interface, click on the `username`, choose `Crede
 
 Here, we will create the credentials for the container registry, GitHub repository, and access token for the production (second cluster). As an example, we will use Docker Hub. If you want to learn how to authenticate with cloud providers, click on [AWS](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html), [GCP](https://cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling), [Azure](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-get-started-azure-cli), [OCI](https://docs.oracle.com/en-us/iaas/Content/Registry/Tasks/registrypushingimagesusingthedockercli.htm#Pushing_Images_Using_the_Docker_CLI).
 
-![Creation github credentials](/useful-tools/images/cicd-cycle/credentials-github.png)
-![Creation dockerhub registry](/useful-tools/images/cicd-cycle/credentials-dockerhub.png)
+![Creation github credentials](useful-tools/images/cicd-cycle/credentials-github.png)
+![Creation dockerhub registry](useful-tools/images/cicd-cycle/credentials-dockerhub.png)
 
 To specify the Docker Hub and GitHub credentials, select the option `Username with password`, while for the token, choose `Secret text`. In the Secret field, enter the decoded token that we obtained earlier.
 
-![Token production](/useful-tools/images/cicd-cycle/token-prod.png)
+![Token production](useful-tools/images/cicd-cycle/token-prod.png)
 
 Return to the cloud configuration and repeat the same process for the second cluster. Choose the access token and click on `Test Connection` to verify that it works correctly.
 
-![Setup production cloud](/useful-tools/images/cicd-cycle/cloud-prod.png)
-![Setup production cloud](/useful-tools/images/cicd-cycle/cloud-prod2.png)
+![Setup production cloud](useful-tools/images/cicd-cycle/cloud-prod.png)
+![Setup production cloud](useful-tools/images/cicd-cycle/cloud-prod2.png)
 
 **NOTE:** You must set de address that you assigned in the ingress in the field `Kubernetes URL`.
 
@@ -557,7 +557,7 @@ kubectl -n argocd rollout restart deploy argocd-repo-server
 
 Now, you can acces to your ArgoCD dashboard.
 
-![ArgoCD dashboard](/useful-tools/images/cicd-cycle/argocd-dashboard.png)
+![ArgoCD dashboard](useful-tools/images/cicd-cycle/argocd-dashboard.png)
 
 ## Conclusions
 
