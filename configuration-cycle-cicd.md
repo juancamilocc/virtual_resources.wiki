@@ -405,6 +405,10 @@ Return to the cloud configuration and repeat the same process for the second clu
 
 **NOTE:** You must set de address that you assigned in the ingress in the field `Kubernetes URL`.
 
+Finally we must change te Jenkins URL to detect correctly our Kubernetes agents. Go to `Manage Jenkins > System > Jenkins URL`, set `http://jenkins-service.jenkins.svc.cluster.local:8080/`, as follows.
+
+![Jenkins URL](/virtual_resources.wiki/useful-tools/images/cicd-cycle/jenkins-url.png)
+
 ## ArgoCD configuration
 
 First, we will deploy as follows.
@@ -524,15 +528,15 @@ kubectl config get-contexts -o name
 #context-cluster1
 #context-cluster2
 
-argocd cluster add context-clsuter1 --grpc-web
-# WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `context-clsuter1` with full cluster level privileges. Do you want to continue [y/N]? y
+argocd cluster add context-cluster1 --grpc-web
+# WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `context-cluster1` with full cluster level privileges. Do you want to continue [y/N]? y
 # INFO[0002] ServiceAccount "argocd-manager" already exists in namespace "kube-system" 
 # INFO[0002] ClusterRole "argocd-manager-role" updated    
 # INFO[0002] ClusterRoleBinding "argocd-manager-role-binding" updated 
 # Cluster '<ip-address-cluster1>' added
 
-argocd cluster add context-clsuter2 --grpc-web
-# WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `context-clsuter2` with full cluster level privileges. Do you want to continue [y/N]? y
+argocd cluster add context-cluster2 --grpc-web
+# WARNING: This will create a service account `argocd-manager` on the cluster referenced by context `context-cluster2` with full cluster level privileges. Do you want to continue [y/N]? y
 # INFO[0002] ServiceAccount "argocd-manager" already exists in namespace "kube-system" 
 # INFO[0002] ClusterRole "argocd-manager-role" updated    
 # INFO[0002] ClusterRoleBinding "argocd-manager-role-binding" updated 
