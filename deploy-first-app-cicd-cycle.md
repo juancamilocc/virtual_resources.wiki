@@ -4,7 +4,7 @@ In this guide, we will deploy a Golang application in a Kubernetes cluster, impl
 
 You can view the general workflow here.
 
-![General Workflow](/virtual_resources.wiki/useful-tools/images/cicd-cycle/general-workflow.PNG)
+![General Workflow](useful-tools/images/cicd-cycle/general-workflow.PNG)
 
 As you can see in the workflow above, the developer uploads changes to the GitHub repository. After that, `Jenkins` starts the process of building and pushing, while `ArgoCD` is responsible for deploying the new version of the application, including the changes.
 
@@ -196,16 +196,16 @@ CMD ["bash", "-c", "dockerd"]
 
 It is a preconfigured image, you can find it [here](https://github.com/users/juancamilocc/packages/container/builders/263190758?tag=rocky8-docker). The repository should look like this.
 
-![Code repository](/virtual_resources.wiki/useful-tools/images/cicd-cycle/main-branch.png)
+![Code repository](useful-tools/images/cicd-cycle/main-branch.png)
 
 Now, we will set up a webhook in our repository to ensure communication with Jenkins. Go to the repository, click on `settings > Webhooks > Add Webhook`, then enter the Jenkins URL, select `application/json`, click on `Let me select individual events` and check the options `Pull Requests and Pushes`. If you have doubts or issues about this, go [here](https://www.blazemeter.com/blog/how-to-integrate-your-github-repository-to-your-jenkins-project).
 
 We can verify if the webhook is activated correctly, go to Webhook option again and checking for the message `Last delivery was successful.`
 
-![github webhook configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/webhook-configuration1.png)
-![github webhook configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/webhook-configuration2.png)
-![github webhook configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/webhook-configuration3.png)
-![github webhook configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/webhook-configuration4.png)
+![github webhook configuration](useful-tools/images/cicd-cycle/webhook-configuration1.png)
+![github webhook configuration](useful-tools/images/cicd-cycle/webhook-configuration2.png)
+![github webhook configuration](useful-tools/images/cicd-cycle/webhook-configuration3.png)
+![github webhook configuration](useful-tools/images/cicd-cycle/webhook-configuration4.png)
 
 **NOTE:** If you don't have a url domain for your Jenkins server, you can use ngrok tool, this will allow you to get a public url to use in the webhook configuration, more info [here](https://ngrok.com/docs/getting-started/?os=linux). This was used in the previous webhook configuration example.
 
@@ -213,7 +213,7 @@ Now, we will create a new branch named `deployment`, this will allow us to save 
 
 In this branch, we will have two folders, one for staging environment and another for production, each folder will have two manifests, a `deployment.yaml`and a `service.yaml`. This help us maintain an organized structure.
 
-![Deployment branch](/virtual_resources.wiki/useful-tools/images/cicd-cycle/deployment-branch.png)
+![Deployment branch](useful-tools/images/cicd-cycle/deployment-branch.png)
 
 These are the .yaml manifests.
 
@@ -282,21 +282,21 @@ With that, we have finished the repository configuration.
 
 In our Jenkins server, go to `New Item`, set a name and select the `Pipeline` option.
 
-![Pipeline configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/pipeline-configuration.png)
+![Pipeline configuration](useful-tools/images/cicd-cycle/pipeline-configuration.png)
 
 Now, select the `Github project` option and enter the repository URL without the .git extension. Addirionally, select the `Throttle Concurrent Builds` option and set the value to `1` in both fields, This will ensure that there are no multiple executions at the same time, allowing only one execution.
 
-![Pipeline configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/pipeline-configuration2.png)
+![Pipeline configuration](useful-tools/images/cicd-cycle/pipeline-configuration2.png)
 
 **NOTE:** If the `Throttle Concurrent Builds` option doesn't appear, go to the plugins, search it as `Throttle Concurrent` and install it.
 
 In the `Build Triggers`, select the `GitHub hook trigger for GITScm polling` option, this will enable the webhook detection. Meanwhile, in the `Pipeline` section, select the option `Pipeline Script from SCM`.
 
-![Pipeline configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/pipeline-configuration3.png)
+![Pipeline configuration](useful-tools/images/cicd-cycle/pipeline-configuration3.png)
 
 Also, set the `Repository URL`, assign the `github credentials`, and chooses the repository branch.
 
-![Pipeline configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/pipeline-configuration4.png)
+![Pipeline configuration](useful-tools/images/cicd-cycle/pipeline-configuration4.png)
 
 Finally, click on save.
 
@@ -304,32 +304,32 @@ Finally, click on save.
 
 Let's enter into the dashboard, first we will associate the repository. For that go to `Settings > Repositories > Connect Repo`, select `Choose your connection method:` the `Via https` option, set `Repository URL`, username and password.
 
-![repository connect](/virtual_resources.wiki/useful-tools/images/cicd-cycle/connect-repo1.png)
+![repository connect](useful-tools/images/cicd-cycle/connect-repo1.png)
 
 It will show something like this.
 
-![repository connect](/virtual_resources.wiki/useful-tools/images/cicd-cycle/connect-repo2.png)
+![repository connect](useful-tools/images/cicd-cycle/connect-repo2.png)
 
 Now, let's create a projects. Go to `Settings > Projects > New Project`. These will be `rps-game-staging` and `rps-game-production` respectively.
 
-![rps-game-staging project](/virtual_resources.wiki/useful-tools/images/cicd-cycle/rps-game-staging.png)
+![rps-game-staging project](useful-tools/images/cicd-cycle/rps-game-staging.png)
 
 In `Sources repositories`, click on edit and select the previously associated repository. Meanwhile in `Destinations` select the cluster.
 
-![rps-game-staging project configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/project-configuration.png)
+![rps-game-staging project configuration](useful-tools/images/cicd-cycle/project-configuration.png)
 
 Now, go to `Applications` option and click on `New App`, give it a name, select the project that we have created and change the `Sync policy` for `Automatic`.
 
-![rps-game-staging project configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/app-configuration.png)
+![rps-game-staging project configuration](useful-tools/images/cicd-cycle/app-configuration.png)
 
 Navigate until `Source` section. There, select the `Repository URL`, in `Revision` option set the branch that we have created previously, in the `Path` field, set folder route `deployment/staging/`, and finally click on create.
 
-![rps-game-staging project configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/app-configuration2.png)
-![rps-game-staging project configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/app-configuration3.png)
+![rps-game-staging project configuration](useful-tools/images/cicd-cycle/app-configuration2.png)
+![rps-game-staging project configuration](useful-tools/images/cicd-cycle/app-configuration3.png)
 
 If we click on the app, we can see this.
 
-![rps-game-staging project configuration](/virtual_resources.wiki/useful-tools/images/cicd-cycle/app-configuration4.png)
+![rps-game-staging project configuration](useful-tools/images/cicd-cycle/app-configuration4.png)
 
 As we can see, ArgoCD is monitoring the application status.
 
@@ -352,34 +352,34 @@ kubectl -n rps-game port-forward svc/rps-game-service 8085:80
 
 The application looks like this.
 
-![RPS Game](/virtual_resources.wiki/useful-tools/images/cicd-cycle/rps-web.png)
+![RPS Game](useful-tools/images/cicd-cycle/rps-web.png)
 
 Let's change the title, to do that, go to the repository in `templates > home.html`, as follows.
 
-![Intentional change](/virtual_resources.wiki/useful-tools/images/cicd-cycle/intentional-change.png)
+![Intentional change](useful-tools/images/cicd-cycle/intentional-change.png)
 
 When we accept the commit, it will automaticaly activate the build in Jenkins, as follows.
 
-![Activate pipeline in Jenkins](/virtual_resources.wiki/useful-tools/images/cicd-cycle/activate-pipeline.png)
+![Activate pipeline in Jenkins](useful-tools/images/cicd-cycle/activate-pipeline.png)
 
 When the execution finishes, you can verify the logs if you want. Click on the build number, in this case `34`, and then click on `Console Ouput`.
 
-![Logs execution in Jenkins](/virtual_resources.wiki/useful-tools/images/cicd-cycle/logs-jenkins.png)
+![Logs execution in Jenkins](useful-tools/images/cicd-cycle/logs-jenkins.png)
 
 After that, let's validate in ArgoCD, this will deploy the new version, as follows.
 
-![Deploy in ArgoCD](/virtual_resources.wiki/useful-tools/images/cicd-cycle/deploy-argocd.png)
+![Deploy in ArgoCD](useful-tools/images/cicd-cycle/deploy-argocd.png)
 
 If we verify in the cluster, we can see the correct operation.
 
-![Verify pods](/virtual_resources.wiki/useful-tools/images/cicd-cycle/verify-pods.png)
+![Verify pods](useful-tools/images/cicd-cycle/verify-pods.png)
 
 Finally, let's review the web app.
 
-![Web app updated](/virtual_resources.wiki/useful-tools/images/cicd-cycle/intentional-change-web.png)
+![Web app updated](useful-tools/images/cicd-cycle/intentional-change-web.png)
 
 **NOTE:** For the production environment, yo must follow the same process shown in this guide. I recommend deactivating the `Auto Sync` option in ArgoCD, it should be a process approved manually.
 
 ### Conclusions
 
-In this guide, you learned how to deploy a Golang application in a CI/CD cycle using Jenkins and ArgoCD. In the next guide, you will learn how to add notifications **[Add notifications in CI/CD Cycle](notifications-cicd-cycle.md#notifications-in-cicd-cycle)** depending of the execution pipeline's state. It is important to keep in mind that you can adapt this process for deploying any application developed in any language.
+In this guide, you learned how to deploy a Golang application in a CI/CD cycle using Jenkins and ArgoCD. In the next guide, you will learn how to add notifications **[Add notifications in CI/CD Cycle]()** depending of the execution pipeline's state. It is important to keep in mind that you can adapt this process for deploying any application developed in any language.
