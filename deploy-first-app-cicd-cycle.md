@@ -382,4 +382,4 @@ Finally, let's review the web app.
 
 ### Conclusions
 
-In this guide, you learned how to deploy a Golang application in a CI/CD cycle using Jenkins and ArgoCD. In the next guide, you will learn how to add notifications **[Add notifications in CI/CD Cycle](notifications-cicd-cycle.md#notifications-in-cicd-cycle)** depending of the execution pipeline's state. It is important to keep in mind that you can adapt this process for deploying any application developed in any language.
+In this guide, you learned how to deploy a Golang application in a CI/CD cycle using Jenkins and ArgoCD. In the next guide, you will learn how to add notifications **[Add notifications in CI/CD Cycle](https://github.com/juancamilocc/virtual_resources/wiki/notifications-cicd-cycle)** depending of the execution pipeline's state. It is important to keep in mind that you can adapt this process for deploying any application developed in any language.
