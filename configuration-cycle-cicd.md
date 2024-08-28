@@ -407,7 +407,7 @@ Return to the cloud configuration and repeat the same process for the second clu
 
 Finally we must change te Jenkins URL to detect correctly our Kubernetes agents. Go to `Manage Jenkins > System > Jenkins URL`, set `http://jenkins-service.jenkins.svc.cluster.local:8080/`, as follows.
 
-![Jenkins URL](/virtual_resources.wiki/useful-tools/images/cicd-cycle/jenkins-url.png)
+![Jenkins URL](useful-tools/images/cicd-cycle/jenkins-url.png)
 
 ## ArgoCD configuration
 
