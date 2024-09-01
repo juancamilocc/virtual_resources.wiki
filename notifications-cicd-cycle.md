@@ -564,4 +564,4 @@ post {
 
 ## Conclusions
 
-You learned how to configure email, Teams, and Slack notifications from Jenkins. Having a notification system in your CI/CD cycle is crucial; it keeps the entire team informed and enables quick decision-making and actions. Effective notifications help to identify and resolve issues promptly, thereby improving the overall efficiency of the development process. In the next guide **[Linters and Formatters in CI/CD cycle](dd)**, we will discuss how to incorporate linters and formatters for static code analysis.
+You learned how to configure email, Teams, and Slack notifications from Jenkins. Having a notification system in your CI/CD cycle is crucial; it keeps the entire team informed and enables quick decision-making and actions. Effective notifications help to identify and resolve issues promptly, thereby improving the overall efficiency of the development process. In the next guide **[Linters and Formatters in CI/CD cycle](https://github.com/juancamilocc/virtual_resources/wiki/linters-formatters-cicd-cycle)**, we will discuss how to incorporate linters and formatters for static code analysis.
