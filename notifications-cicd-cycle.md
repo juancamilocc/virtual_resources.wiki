@@ -1,6 +1,6 @@
 # Add Notifications in CI/CD cycle
 
-In this guide, you will learn how to add notifications in a CI/CD cycle using Jenkins, through email, Teams and Slack, as and additional step.
+In this guide, you will learn how to add notifications in a CI/CD cycle using Jenkins, through email, Teams and Slack, as an additional step.
 
 **NOTE:** We will buil upon the previous guide [Deploying our first application in Kubernetes with a CI/CD cycle using Jenkins and ArgoCD](https://github.com/juancamilocc/virtual_resources/wiki/deploy-first-app-cicd-cycle), where we deployed a Golang application.
 
