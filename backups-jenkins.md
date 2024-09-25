@@ -88,7 +88,7 @@ fi
 
 **NOTE:** You just have to choose your cloud provider and uncomment the line. Besides as shown in the script this filters for a `FULL-*` name given by the plugin.
 
-![Example backup](/useful-tools/images/backup-jenkins/example-backup.png)
+![Example backup](useful-tools/images/backup-jenkins/example-backup.png)
 
 We use the following Dockerfile, also here, you must uncomment certain lines depending of your cloud provider.
 
