@@ -450,7 +450,7 @@ spec:
           serviceAccountName: jenkins-admin
           containers:
           - name: backup-jenkins
-            image: <az-backup-image> # This is defined in the Dockerfile section
+            image: <oci-backup-image> # This is defined in the Dockerfile section
             imagePullPolicy: Always
             volumeMounts:
             - name: oci-key
