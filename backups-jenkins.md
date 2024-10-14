@@ -44,8 +44,8 @@ if [ -n "$BACKUP_FILE" ]; then
     kubectl -n jenkins exec "$JENKINS_SERVER_POD" -- tar czvf /tmp/jenkins-backup-$CURRENT_DATE.tar.gz -C "$BACKUP_DIR" .
     echo "jenkins compressed backup file successfully"
 
-    # Copy to oci container
-    echo "copying compressed jenkins backup file to oci container..."
+    # Copy to cloud container provider
+    echo "copying compressed jenkins backup file to cloud container..."
     kubectl cp jenkins/"$JENKINS_SERVER_POD":/tmp/jenkins-backup-$CURRENT_DATE.tar.gz jenkins-backup-$CURRENT_DATE.tar.gz
     echo "compressed jenkins backup file copied successfully"
 
