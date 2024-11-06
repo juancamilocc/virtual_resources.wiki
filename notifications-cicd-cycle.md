@@ -373,8 +373,9 @@ pipeline {
     post {
         success {
             //Send teams notification
-            withCredentials([string(credentialsId: 'token-teams', variable: 'TOKEN_TEAMS')]) {
+            withCredentials([string(credentialsId: 'token-teams', variable: 'TOKEN_TEAMS')]) { // Token from Workflows Teams
                 office365ConnectorSend (
+                    office365ConnectorSend adaptiveCards: true,
                     message: "## La compilación de ${currentBuild.projectName} fue exitosa.\n",
                     factDefinitions: [
                         [name: "Author", template: "Cambios realizados por: ${EMAIL_USER}\n"],
@@ -389,6 +390,7 @@ pipeline {
             //Send teams notification
             withCredentials([string(credentialsId: 'token-teams', variable: 'TOKEN_TEAMS')]) {
                 office365ConnectorSend (
+                    office365ConnectorSend adaptiveCards: true,
                     message: "## La compilación de ${currentBuild.projectName} falló.\n",
                     factDefinitions: [
                         [name: "Author", template: "Cambios realizados por: ${EMAIL_USER}\n"],
