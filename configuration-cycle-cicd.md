@@ -332,10 +332,43 @@ kubectl config view -o=jsonpath='{.clusters[0].cluster.server}'
 
 And we give permissions.
 
+```yaml
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jenkins-admin
+  namespace: jenkins
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: jenkins-admin
+  namespace: jenkins
+rules:
+  - apiGroups: [""]
+    resources: ["*"]
+    verbs: ["*"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: jenkins-admin
+  namespace: jenkins
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: jenkins-admin
+subjects:
+- kind: ServiceAccount
+  name: jenkins-admin
+  namespace: jenkins
+```
+
 ```bash
-kubectl create serviceaccount jenkins-admin -n jenkins
-kubectl create rolebinding jenkins-sa-view --clusterrole=view --serviceaccount=jenkins:jenkins-sa -n jenkins
-kubectl create clusterrolebinding jenkins-admin-cluster-admin-binding --clusterrole=cluster-admin --serviceaccount=jenkins:jenkins-admin
+kubectl apply -f <permission-file.yaml>
 ```
 
 In addition, we need a token for authenticating against the cluster from the Jenkins server in the first cluster.
