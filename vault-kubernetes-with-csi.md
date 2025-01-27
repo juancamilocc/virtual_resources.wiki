@@ -44,7 +44,7 @@ cat vault-cluster-keys.json
 # }
 ```
 
-[!NOTE]
+**NOTE:**
 You can generate more than one unseal key by modifying the value of `-key-shares`, meanwhile the value of `-key-threshold` specifies how many valid keys are required to unseal Vault. In this guide, for simplicity, we will use only one key.
 
 Now, let's unseal Vault as follows.
@@ -71,7 +71,7 @@ kubectl exec vault-0 -n vault -- vault operator unseal <BASE64_UNSEAL_KEY>
 # Raft Applied Index      33
 ```
 
-[!NOTE]
+**NOTE:**
 If you generated more than one unseal key, you must repeat the command for each key you have.
 
 Now, let's enable authentication with Kubernetes.
@@ -99,25 +99,25 @@ Finally, we will set up a port-forward to access its graphical interface.
 kubectl -n vault port-forward svc/vault 8200:8200
 ```
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface.png)
+![Vault Interface](useful-tools/images/vault/vault-interface.png)
 
 Access it using the root token generated in our `vault-cluster-key.json` file.
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface2.png)
+![Vault Interface](useful-tools/images/vault/vault-interface2.png)
 
 ## Setting up our environment variables
 
 Let’s enable our secrets engine by navigating to `Enable a secrets engine > KV > Enable Engine`. Here, we will create our first secrets.
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface3.png)
+![Vault Interface](useful-tools/images/vault/vault-interface3.png)
 
 As an example, we will create the following secrets, click on `Create secret`, set a name and we assign keys and values.
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface4.png)
+![Vault Interface](useful-tools/images/vault/vault-interface4.png)
 
 As an example, we will create the following secrets. Click on Create secret, provide a name, and assign keys and values.
 
-```json
+```bash
 # Allow capabilities in path
 path "kv/data/secrets-test/*" {
     capabilities = ["read", "create", "update", "delete"]
@@ -135,12 +135,12 @@ path "auth/*" {
 
 The previous policy allows us to create, read, update, and delete any secrets in the `secrets-test` path. Additionally, it denies access to auth and sys capabilities.
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface5.png)
+![Vault Interface](useful-tools/images/vault/vault-interface5.png)
 
 We need to create a role. Go to `Kubernetes > Create role`, and provide a `name`, in `Bound service account name` reference a service account that we will use to authenticate against Vault, which is `secrets-test`. Select the namesppace where our application will be running, which is `default`. Finally, in `Generated Token's Policies`, select the policy we created previously, named `secrets-test-policy`.
 
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface7.png)
-![Vault Interface](../virtual_resources.wiki/useful-tools/images/vault/vault-interface8.png)
+![Vault Interface](useful-tools/images/vault/vault-interface7.png)
+![Vault Interface](useful-tools/images/vault/vault-interface8.png)
 
 In our Kubernetes cluster, let's create a service account, as follows.
 
