@@ -284,7 +284,7 @@ kubectl -n vault logs vault-0 -c vault-auto-unseal
 # Vault is unseal.
 ```
 
-Additionally, we can verify the expected behavior by deleting the vault pod.
+Additionally, we can verify the expected behavior by deleting the Vault pod.
 
 ```bash
 kubectl -n vault delete pod vault-0

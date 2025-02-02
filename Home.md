@@ -10,7 +10,7 @@ On this page you will find documentation in that explain step by step setup and 
 4. **[Linters and Formatters in CI/CD cycle](https://github.com/juancamilocc/virtual_resources/wiki/linters-formatters-cicd-cycle)**
 5. **[Automated backup in Jenkins](https://github.com/juancamilocc/virtual_resources/wiki/backups-jenkins)**
 6. **[Vault in Kubernetes cluster with CSI plugin](https://github.com/juancamilocc/virtual_resources/wiki/vault-kubernetes-with-csi)**
-7. **[Vault in Kubernetes cluster with CSI plugin](https://github.com/juancamilocc/virtual_resources/wiki/autounseal-vault)**
+7. **[Auto-unseal Vault in Kubernetes environments](https://github.com/juancamilocc/virtual_resources/wiki/autounseal-vault)**
 
 ## Other guides
 
