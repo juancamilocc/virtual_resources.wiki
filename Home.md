@@ -10,8 +10,9 @@ On this page you will find documentation in that explain step by step setup and 
 4. **[Linters and Formatters in CI/CD cycle](https://github.com/juancamilocc/virtual_resources/wiki/linters-formatters-cicd-cycle)**
 5. **[Automated backup in Jenkins](https://github.com/juancamilocc/virtual_resources/wiki/backups-jenkins)**
 6. **[Vault in Kubernetes cluster with CSI plugin](https://github.com/juancamilocc/virtual_resources/wiki/vault-kubernetes-with-csi)**
+7. **[Vault in Kubernetes cluster with CSI plugin](https://github.com/juancamilocc/virtual_resources/wiki/autounseal-vault)**
 
-## Others guides
+## Other guides
 
 1. **[End-to-End for Automated Deployment of Network Functions](https://github.com/juancamilocc/virtual_resources/wiki/end-to-end-network-func)**
 2. **[Reverse Proxy with Minikube](https://github.com/juancamilocc/virtual_resources/wiki/reverse-proxy-minikube)**
