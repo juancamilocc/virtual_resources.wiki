@@ -2,7 +2,7 @@
 
 In this guide, you will learn how to set up Vault to unseal itself in a Kubernetes environment, avoiding dependency of other services as KMS cloud providers, ensuring a secure startup process.
 
-**NOTE:** This guide assumes that Vault is already installed and initialized with its access keys. If you haven't set it up yet, you can follow [this link](frf) to do so.
+**NOTE:** This guide assumes that Vault is already installed and initialized with its access keys. If you haven't set it up yet, you can follow [this link](https://github.com/juancamilocc/virtual_resources/wiki/vault-kubernetes-with-csi) to do so.
 
 In this guide, Vault will have the following access keys with a key-threshold of 3.
 
