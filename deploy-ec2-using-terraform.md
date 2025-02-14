@@ -80,7 +80,7 @@ First, we need to create a S3 with versioning enabled to store the Terraform sta
 ```bash
 aws s3 mb s3://terraform-backend-$(aws sts get-caller-identity --query "Account" --output text)
 # make_bucket: terraform-backend-<YOUR_AWS_ID>
-aws s3api put-bucket-versioning --bucket terraform-backend-767398111298 --versioning-configuration Status=Enabled
+aws s3api put-bucket-versioning --bucket terraform-backend-<YOUR_AWS_ID> --versioning-configuration Status=Enabled
 ```
 
 Next, create a DynamoDB table to enable state locking.
