@@ -180,7 +180,7 @@ server:
       enabled: true
       storage:
         size: 10Gi
-        storageClass: oci-bv
+        storageClass: standard
   securityContext:
     runAsUser: 0 
     privileged: true
