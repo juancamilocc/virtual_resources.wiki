@@ -94,18 +94,21 @@ We use the following Dockerfile, also here, you must uncomment certain lines dep
 
 ```Dockerfile
 # Choose your cloud provider
+
 # AWS Cloud
 # FROM amazon/aws-cli
+
 # GCP Cloud
 # FROM google/cloud-sdk
+
 # Azure Cloud
 # FROM chainguard/az:latest-dev
+
 # OCI Cloud
 # FROM ghcr.io/oracle/oci-cli:latest 
+# ENV OCI_CLI_SUPPRESS_FILE_PERMISSIONS_WARNING=True
 
 USER root
-
-ENV OCI_CLI_SUPPRESS_FILE_PERMISSIONS_WARNING=True
 
 COPY backup-jenkins.sh backup-jenkins.sh
 
