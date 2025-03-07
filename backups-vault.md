@@ -86,7 +86,7 @@ echo "Backup completed successfully!"
 
 Let's go through each step of the script.
 
-First, we define the important variables like snapshot file with its date, Vault internal address in Kubernetes, bucket name where we will save the snapshot file and finally de cloud provider by default, in this case AWS.
+First, we define the important variables like snapshot file with its date, Vault internal address in Kubernetes, bucket name where we will save the snapshot file and finally the cloud provider by default, in this case AWS.
 
 ```bash
 SNAPSHOT_FILE="vault-snapshot-$(date +%F).snap"
