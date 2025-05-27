@@ -262,7 +262,7 @@ spec:
         name: default
         kind: NodeClass
         group: eks.amazonaws.com
-      expireAfter: 480h 
+      expireAfter: 336h 
       requirements:
         - key: "kubernetes.io/arch"
           operator: In
