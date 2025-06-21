@@ -121,7 +121,7 @@ services:
           \"password\":\"${KIBANA_USER_PASSWORD}\",
           \"roles\":[\"kibana_system\"],
           \"full_name\":\"kibana-access\",
-          \"email\":\"kibana-access@parameta.co\",
+          \"email\":\"kibana-access@company.co\",
           \"enabled\":true
         }";
       
