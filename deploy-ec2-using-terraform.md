@@ -73,24 +73,14 @@ source ~/.bashrc
 
 ## Setting up project
 
-### Creating an S3 bucket and DynamoDB table
+### Creating an S3 bucket
 
-First, we need to create a S3 with versioning enabled to store the Terraform state file. We will use our id user to ensure the S3 has a unique name.
+We need to create a S3 with versioning enabled to store the Terraform state file. We will use our id user to ensure the S3 has a unique name.
 
 ```bash
 aws s3 mb s3://terraform-backend-$(aws sts get-caller-identity --query "Account" --output text)
 # make_bucket: terraform-backend-<YOUR_AWS_ID>
 aws s3api put-bucket-versioning --bucket terraform-backend-<YOUR_AWS_ID> --versioning-configuration Status=Enabled
-```
-
-Next, create a DynamoDB table to enable state locking.
-
-```bash
-aws dynamodb create-table \
-    --table-name terraform-locking \
-    --attribute-definitions AttributeName=LockID,AttributeType=S \
-    --key-schema AttributeName=LockID,KeyType=HASH \
-    --billing-mode PAY_PER_REQUEST
 ```
 
 ### Project folder structure
@@ -118,8 +108,8 @@ terraform {
     bucket         = "terraform-backend-<YOUR_AWS_ID>"
     key            = "terraform.tfstate"
     region         = "<YOUR_AWS_REGION>"
-    dynamodb_table = "terraform-locking"
     encrypt        = true
+    use_lockfile   = true
   }
 }
 ```
