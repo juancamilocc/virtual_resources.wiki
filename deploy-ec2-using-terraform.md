@@ -1,6 +1,6 @@
 # Deploy EC2 instance using Terraform with S3 as backend
 
-In this guide, you will learn how to deploy an EC2 instance in AWS using Terraform, leveraging S3 as a backend to store the deployment state. Additionally, we will configure a DynamoDB table to enable state locking and prevent conflicts in environments with multiple collaborators.
+In this guide, you will learn how to deploy an EC2 instance in AWS using Terraform, leveraging S3 as a backend to store the deployment state enabling state locking and prevent conflicts in environments with multiple collaborators.
 
 ![General schema](useful-tools/images/terraform-ec2/general-schema.png)
 
