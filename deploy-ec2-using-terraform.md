@@ -24,7 +24,7 @@ sudo apt-get install awscli
 
 ## Setting up access to AWS
 
-With Terraform and AWS-CLI configured, let's create an IAM user with limited permissions. Navigate to `IAM > Users > Create User`. In `Set permissions` select `Attach policies directly` and search `AmazonEC2FullAccess, AmazonS3FullAccess and AmazonDynamoDBFullAccess` to attach them.
+With Terraform and AWS-CLI configured, let's create an IAM user with limited permissions. Navigate to `IAM > Users > Create User`. In `Set permissions` select `Attach policies directly` and search `AmazonEC2FullAccess and AmazonS3FullAccess` to attach them.
 
 ![Select policies](useful-tools/images/terraform-ec2/policies-iam.png)
 
