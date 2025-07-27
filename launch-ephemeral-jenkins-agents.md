@@ -1,4 +1,4 @@
-# Launch ephemeral EC2 Jenkins Agents using Jenkins and Terraform
+# Launch ephemeral EC2 Agents using Jenkins and Terraform
 
 In this guide, you will learn how to launch an ephemeral agent using Terraform and connect it to Jenkins as a node prepared to run demanding processes or jobs. This is ideal for parallel deployments and prevents overloading the main Jenkins controller.
 
