@@ -254,7 +254,7 @@ Let's define each file, as follows.
 
 **backend.tf:**
 
-```json
+```hcl
 terraform {
     backend "s3" {
         bucket         = "terraform-backend-<YOUR_AWS_ID_ACCOUNT>"
@@ -268,7 +268,7 @@ terraform {
 
 **main.tf:**
 
-```json
+```hcl
 provider "aws" {
 
     region  = var.aws_region
@@ -308,7 +308,7 @@ module "ec2" {
 
 **variables.tf:**
 
-```json
+```hcl
 # Variables backend and provider
 variable "aws_region" {
 
@@ -448,7 +448,7 @@ variable "ssh_ip_cidr" {
 
 **modules/sg/main.tf:**
 
-```json
+```hcl
 resource "aws_security_group" "executor_agent_sg" {
 
     name_prefix = "executor-agent-sg"
@@ -486,7 +486,7 @@ resource "aws_security_group" "executor_agent_sg" {
 
 **modules/sg/outputs.tf:**
 
-```json
+```hcl
 output "sg_id" {
     
     value = aws_security_group.executor_agent_sg.id
@@ -495,7 +495,7 @@ output "sg_id" {
 
 **modules/sg/variables.tf:**
 
-```json
+```hcl
 variable "vpc_id" {
     
     description = "ID of the VPC where the security group will be created"
@@ -517,7 +517,7 @@ variable "ssh_ip_cidr" {
 
 **modules/ec2/main.tf:**
 
-```json
+```hcl
 resource "aws_instance" "executor_agent" {
     
     ami                     = var.ami_id
@@ -694,7 +694,7 @@ sudo systemctl start jenkins-agent
 
 **modules/ec2/outputs.tf:**
 
-```json
+```hcl
 output "ec2_instance_id" {
     
     value = aws_instance.executor_agent.id
@@ -703,7 +703,7 @@ output "ec2_instance_id" {
 
 **modules/ec2/variables.tf:**
 
-```json
+```hcl
 variable "ami_id" {
     
     description = "ID of the AMI to use for the instance"
