@@ -18,7 +18,8 @@ On this page you will find documentation in that explain step by step setup and 
 12. **[Customizing the Kubelet Service in Kubernetes Cluster](https://github.com/juancamilocc/virtual_resources/wiki/access-to-nodes)**
 13. **[Setting Up EKS Auto Mode](https://github.com/juancamilocc/virtual_resources/wiki/eks-auto-mode)**
 14. **[ELK configuration to get Kubernetes logs using Filebeat](https://github.com/juancamilocc/virtual_resources/wiki/elk-configuration-filebeat)**
-15. **[Launch ephemeral EC2 Agents using Jenkins and Terraform](https://github.com/juancamilocc/virtual_resources/wiki/launch-ephemeral-jenkins-agents)**
+15. **[ILM and Snapshot strategy for logs ingest in ELK stack](https://github.com/juancamilocc/virtual_resources/wiki/ilm-and-snapshots-in-elk)**
+16. **[Launch ephemeral EC2 Agents using Jenkins and Terraform](https://github.com/juancamilocc/virtual_resources/wiki/launch-ephemeral-jenkins-agents)**
 
 ## Other guides
 
