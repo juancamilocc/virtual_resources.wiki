@@ -36,7 +36,7 @@ KIBANA_ENCRYPTION_KEY=<kibana_encryption_key> # Must be a random string of 32 ch
 
 `logstash.conf` file.
 
-```json
+```bash
 input {
   beats {
     port => 5044
@@ -322,7 +322,16 @@ data:
  
     processors:
       - add_host_metadata:
- 
+
+      - include_fields:
+          fields:
+            - "kubernetes.namespace"
+            - "kubernetes.container.name"
+            - "kubernetes.pod.ip"
+            - "kubernetes.pod.name"
+            - "message"
+            - "@timestamp"
+
     output.logstash:
       hosts: ['${LOGSTASH_HOST}:${BEATS_PORT}']
       loadbalance: true
@@ -458,6 +467,8 @@ To check if filebeat is sending logs correctly, looking for something like this.
 kubectl -n kube-system logs -l k8s-app=filebeat
 # {"log.level":"info","@timestamp":"2025-06-15T22:56:53.177Z","log.logger":"input.harvester","log.origin":{"function":"github.com/elastic/beats/v7/filebeat/input/log.(*Harvester).Run","file.name":"log/harvester.go","file.line":311},"message":"Harvester started for paths: [/var/log/containers/*.log]","service.name":"filebeat","input_id":"fe5549f8-5f3e-4e0d-878b-929225d4e6ed","source_file":"/var/log/containers/pod-name-7d45f67bbc-6gxng_pod-name-f31d48f280d5fdf445663f7ea67acea86572d55f1e4297c205a6cec0d59342bc.log","state_id":"native::29427666-66306","finished":false,"os_id":"29427666-66306","harvester_id":"b64a9f56-664a-4ef0-a154-b297fd321e71","ecs.version":"1.6.0"}
 ```
+
+**NOTE:** Above in the configmap, a `- include_fields:.fields:` filter was applied to use only the necessary fields. This allows us significantly reduce its size.
 
 ## Viewing Kubernetes Logs in Kibana
 
